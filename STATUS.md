@@ -68,6 +68,7 @@ and submission. Entry is ready: repo complete, dossier verified, screenshots
 real renders, all local checks green.
 
 ## Rebuild (fresh session after competition opening, 29 Nov ~10:00 WIB)
+- New commit: aba25100e0a0ee18eaf7613b2d3391e6b4bd8f96 (pushed to origin/main).
 - RULES.txt re-read; entry untouched except one final polish.
 - Final change: sky life in `game/src/render.js` — clouds now drift with
   simulation time (never wall clock) and three distant birds cross the sky,
