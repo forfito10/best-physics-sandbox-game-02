@@ -17,6 +17,12 @@ export class Renderer {
       { x: 120, y: 90, s: 1.2 }, { x: 520, y: 60, s: 0.9 },
       { x: 900, y: 110, s: 1.4 }, { x: 1150, y: 70, s: 0.8 },
     ];
+    // Sky life: clouds and birds drift with simulation time only, so staged
+    // screenshots (fixed step counts) stay deterministic.
+    this.skyTime = 0;
+    this.birds = [
+      { x: 240, y: 150 }, { x: 300, y: 178 }, { x: 980, y: 132 },
+    ];
   }
 
   spawnDust(x, y, n, color) {
@@ -78,6 +84,7 @@ export class Renderer {
   }
 
   update(dt) {
+    this.skyTime += dt;
     for (const p of this.particles) {
       p.x += p.vx;
       p.y += p.vy;
@@ -131,13 +138,28 @@ export class Renderer {
     ctx.arc(1120, 88, 58, 0, Math.PI * 2);
     ctx.fill();
 
-    // Clouds.
+    // Clouds drift with simulation time; wrap around the sky.
+    const wrapX = (x) => ((x + 100) % (width + 200)) - 100;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
     for (const c of this.clouds) {
+      const cx = wrapX(c.x + this.skyTime * 6);
       ctx.beginPath();
-      ctx.ellipse(c.x, c.y, 52 * c.s, 16 * c.s, 0, 0, Math.PI * 2);
-      ctx.ellipse(c.x + 34 * c.s, c.y + 6, 36 * c.s, 12 * c.s, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, c.y, 52 * c.s, 16 * c.s, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + 34 * c.s, c.y + 6, 36 * c.s, 12 * c.s, 0, 0, Math.PI * 2);
       ctx.fill();
+    }
+
+    // Distant birds, drifting a little faster than the clouds.
+    ctx.strokeStyle = 'rgba(43, 47, 54, 0.55)';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    for (const b of this.birds) {
+      const bx = wrapX(b.x + this.skyTime * 9);
+      ctx.beginPath();
+      ctx.moveTo(bx - 8, b.y);
+      ctx.quadraticCurveTo(bx - 2, b.y - 6, bx, b.y);
+      ctx.quadraticCurveTo(bx + 2, b.y - 6, bx + 8, b.y);
+      ctx.stroke();
     }
 
     // Hills.

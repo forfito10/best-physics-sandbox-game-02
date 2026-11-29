@@ -54,6 +54,11 @@ beam preview), 3-collapse (tower mid-collapse after a bomb), 4-score
 
 ## Honest assessment
 
+Rebuilt in a fresh session after the competition opened (29 Nov 10:00 WIB):
+final polish adds drifting clouds and distant birds to the sky, driven by
+simulation time only so staged screenshots stay deterministic. Playwright
+17/17, dossier regenerates byte-identical across runs.
+
 Strengths: real physics (structures genuinely stand, sag and snap), a clear
 build-then-break loop, three challenges with win conditions, staged
 screenshots that show all four required elements, clean file-per-job source.

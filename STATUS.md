@@ -66,3 +66,19 @@ screenshots/ and writes dossier.json via vendor/makefun-game.ts (unchanged).
 NOT submitted by this agent. The main agent handles bundling (transcripts)
 and submission. Entry is ready: repo complete, dossier verified, screenshots
 real renders, all local checks green.
+
+## Rebuild (fresh session after competition opening, 29 Nov ~10:00 WIB)
+- RULES.txt re-read; entry untouched except one final polish.
+- Final change: sky life in `game/src/render.js` — clouds now drift with
+  simulation time (never wall clock) and three distant birds cross the sky,
+  addressing the "top half is mostly sky" weakness. Staged shots stay
+  deterministic (fixed step counts: 0 / 0 / 55 / 240 steps).
+- Verification re-run from scratch: Playwright 17/17 PASS (same numbers as
+  before: collapse 95% / score 1,420; aftermath 100% / score 1,740; bomb
+  +9% / +40; 0 errors; 0 network requests; phone 0px overflow).
+- Dossier: `MAKEFUN_OUTPUT_DIR=out node main.ts` regenerates cleanly,
+  two runs byte-identical; dossier.json 486,072 B, text 63,909 B (< 160 KiB
+  cap), 4 images. game/ 63,187 B total (17,050 B gzipped), out/ 863,846 B.
+- vendor/makefun-game.ts sha still matches the kit
+  (dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129).
+- Screenshots re-rendered with the new sky (4x JPEG 1280x800, 72–85 KiB).
